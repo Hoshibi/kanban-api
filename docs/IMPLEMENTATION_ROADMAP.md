@@ -13,7 +13,7 @@
     `GET /auth/me` 
     *(verificar o que já está pronto)*.
 
-- [ ] `kanban_stages` 
+- [x] `kanban_stages` 
     — **Kanban**: 
     `GET /kanban-stages`, 
     `GET /kanban-stages/:id` 

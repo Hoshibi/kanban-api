@@ -16,3 +16,23 @@ export const AdvisorRole = {
 } as const
 
 export type AdvisorRole = (typeof AdvisorRole)[keyof typeof AdvisorRole]
+
+
+export const RelationshipType = {
+  lead: 'lead',
+  prospect: 'prospect',
+  client: 'client',
+  inactive: 'inactive'
+} as const
+
+export type RelationshipType = (typeof RelationshipType)[keyof typeof RelationshipType]
+
+
+export const ClientPriority = {
+  Low: 'Low',
+  Normal: 'Normal',
+  High: 'High',
+  Critical: 'Critical'
+} as const
+
+export type ClientPriority = (typeof ClientPriority)[keyof typeof ClientPriority]

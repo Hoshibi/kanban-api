@@ -1,6 +1,6 @@
 // src/modules/auth/middleware/auth.middleware.ts
 import type { NextFunction, Request, Response } from "express";
-import * as jwt from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 import { AppError } from "../../shared/errors/AppError.ts";
 import { type JwtPayload, verifyAccessToken } from "./utils/jwt.ts";

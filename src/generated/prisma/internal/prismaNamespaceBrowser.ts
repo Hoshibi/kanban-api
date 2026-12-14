@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Advisor: 'Advisor',
   RefreshToken: 'RefreshToken',
-  KanbanStage: 'KanbanStage'
+  KanbanStage: 'KanbanStage',
+  Client: 'Client'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -113,6 +114,30 @@ export const KanbanStageScalarFieldEnum = {
 } as const
 
 export type KanbanStageScalarFieldEnum = (typeof KanbanStageScalarFieldEnum)[keyof typeof KanbanStageScalarFieldEnum]
+
+
+export const ClientScalarFieldEnum = {
+  id: 'id',
+  advisorId: 'advisorId',
+  stageId: 'stageId',
+  name: 'name',
+  relationshipType: 'relationshipType',
+  email: 'email',
+  phone: 'phone',
+  preferredContactChannel: 'preferredContactChannel',
+  leadSource: 'leadSource',
+  leadSourceDetail: 'leadSourceDetail',
+  priority: 'priority',
+  primaryGoalSummary: 'primaryGoalSummary',
+  notes: 'notes',
+  conversionProbability: 'conversionProbability',
+  lastContactAt: 'lastContactAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  archivedAt: 'archivedAt'
+} as const
+
+export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof ClientScalarFieldEnum]
 
 
 export const SortOrder = {

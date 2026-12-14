@@ -233,6 +233,7 @@ export type AdvisorWhereInput = {
   role?: Prisma.EnumAdvisorRoleFilter<"Advisor"> | $Enums.AdvisorRole
   createdAt?: Prisma.DateTimeFilter<"Advisor"> | Date | string
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
+  clients?: Prisma.ClientListRelationFilter
 }
 
 export type AdvisorOrderByWithRelationInput = {
@@ -244,6 +245,7 @@ export type AdvisorOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   refreshTokens?: Prisma.RefreshTokenOrderByRelationAggregateInput
+  clients?: Prisma.ClientOrderByRelationAggregateInput
 }
 
 export type AdvisorWhereUniqueInput = Prisma.AtLeast<{
@@ -258,6 +260,7 @@ export type AdvisorWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumAdvisorRoleFilter<"Advisor"> | $Enums.AdvisorRole
   createdAt?: Prisma.DateTimeFilter<"Advisor"> | Date | string
   refreshTokens?: Prisma.RefreshTokenListRelationFilter
+  clients?: Prisma.ClientListRelationFilter
 }, "id" | "email">
 
 export type AdvisorOrderByWithAggregationInput = {
@@ -296,6 +299,7 @@ export type AdvisorCreateInput = {
   role?: $Enums.AdvisorRole
   createdAt?: Date | string
   refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutAdvisorInput
+  clients?: Prisma.ClientCreateNestedManyWithoutAdvisorInput
 }
 
 export type AdvisorUncheckedCreateInput = {
@@ -307,6 +311,7 @@ export type AdvisorUncheckedCreateInput = {
   role?: $Enums.AdvisorRole
   createdAt?: Date | string
   refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutAdvisorInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdvisorInput
 }
 
 export type AdvisorUpdateInput = {
@@ -317,6 +322,7 @@ export type AdvisorUpdateInput = {
   role?: Prisma.EnumAdvisorRoleFieldUpdateOperationsInput | $Enums.AdvisorRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutAdvisorNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutAdvisorNestedInput
 }
 
 export type AdvisorUncheckedUpdateInput = {
@@ -328,6 +334,7 @@ export type AdvisorUncheckedUpdateInput = {
   role?: Prisma.EnumAdvisorRoleFieldUpdateOperationsInput | $Enums.AdvisorRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutAdvisorNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdvisorNestedInput
 }
 
 export type AdvisorCreateManyInput = {
@@ -440,6 +447,20 @@ export type AdvisorUpdateOneRequiredWithoutRefreshTokensNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdvisorUpdateToOneWithWhereWithoutRefreshTokensInput, Prisma.AdvisorUpdateWithoutRefreshTokensInput>, Prisma.AdvisorUncheckedUpdateWithoutRefreshTokensInput>
 }
 
+export type AdvisorCreateNestedOneWithoutClientsInput = {
+  create?: Prisma.XOR<Prisma.AdvisorCreateWithoutClientsInput, Prisma.AdvisorUncheckedCreateWithoutClientsInput>
+  connectOrCreate?: Prisma.AdvisorCreateOrConnectWithoutClientsInput
+  connect?: Prisma.AdvisorWhereUniqueInput
+}
+
+export type AdvisorUpdateOneRequiredWithoutClientsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdvisorCreateWithoutClientsInput, Prisma.AdvisorUncheckedCreateWithoutClientsInput>
+  connectOrCreate?: Prisma.AdvisorCreateOrConnectWithoutClientsInput
+  upsert?: Prisma.AdvisorUpsertWithoutClientsInput
+  connect?: Prisma.AdvisorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdvisorUpdateToOneWithWhereWithoutClientsInput, Prisma.AdvisorUpdateWithoutClientsInput>, Prisma.AdvisorUncheckedUpdateWithoutClientsInput>
+}
+
 export type AdvisorCreateWithoutRefreshTokensInput = {
   name: string
   email: string
@@ -447,6 +468,7 @@ export type AdvisorCreateWithoutRefreshTokensInput = {
   avatarUrl?: string | null
   role?: $Enums.AdvisorRole
   createdAt?: Date | string
+  clients?: Prisma.ClientCreateNestedManyWithoutAdvisorInput
 }
 
 export type AdvisorUncheckedCreateWithoutRefreshTokensInput = {
@@ -457,6 +479,7 @@ export type AdvisorUncheckedCreateWithoutRefreshTokensInput = {
   avatarUrl?: string | null
   role?: $Enums.AdvisorRole
   createdAt?: Date | string
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutAdvisorInput
 }
 
 export type AdvisorCreateOrConnectWithoutRefreshTokensInput = {
@@ -482,6 +505,7 @@ export type AdvisorUpdateWithoutRefreshTokensInput = {
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumAdvisorRoleFieldUpdateOperationsInput | $Enums.AdvisorRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clients?: Prisma.ClientUpdateManyWithoutAdvisorNestedInput
 }
 
 export type AdvisorUncheckedUpdateWithoutRefreshTokensInput = {
@@ -492,6 +516,65 @@ export type AdvisorUncheckedUpdateWithoutRefreshTokensInput = {
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumAdvisorRoleFieldUpdateOperationsInput | $Enums.AdvisorRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutAdvisorNestedInput
+}
+
+export type AdvisorCreateWithoutClientsInput = {
+  name: string
+  email: string
+  passwordHash: string
+  avatarUrl?: string | null
+  role?: $Enums.AdvisorRole
+  createdAt?: Date | string
+  refreshTokens?: Prisma.RefreshTokenCreateNestedManyWithoutAdvisorInput
+}
+
+export type AdvisorUncheckedCreateWithoutClientsInput = {
+  id?: number
+  name: string
+  email: string
+  passwordHash: string
+  avatarUrl?: string | null
+  role?: $Enums.AdvisorRole
+  createdAt?: Date | string
+  refreshTokens?: Prisma.RefreshTokenUncheckedCreateNestedManyWithoutAdvisorInput
+}
+
+export type AdvisorCreateOrConnectWithoutClientsInput = {
+  where: Prisma.AdvisorWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdvisorCreateWithoutClientsInput, Prisma.AdvisorUncheckedCreateWithoutClientsInput>
+}
+
+export type AdvisorUpsertWithoutClientsInput = {
+  update: Prisma.XOR<Prisma.AdvisorUpdateWithoutClientsInput, Prisma.AdvisorUncheckedUpdateWithoutClientsInput>
+  create: Prisma.XOR<Prisma.AdvisorCreateWithoutClientsInput, Prisma.AdvisorUncheckedCreateWithoutClientsInput>
+  where?: Prisma.AdvisorWhereInput
+}
+
+export type AdvisorUpdateToOneWithWhereWithoutClientsInput = {
+  where?: Prisma.AdvisorWhereInput
+  data: Prisma.XOR<Prisma.AdvisorUpdateWithoutClientsInput, Prisma.AdvisorUncheckedUpdateWithoutClientsInput>
+}
+
+export type AdvisorUpdateWithoutClientsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumAdvisorRoleFieldUpdateOperationsInput | $Enums.AdvisorRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshTokens?: Prisma.RefreshTokenUpdateManyWithoutAdvisorNestedInput
+}
+
+export type AdvisorUncheckedUpdateWithoutClientsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumAdvisorRoleFieldUpdateOperationsInput | $Enums.AdvisorRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshTokens?: Prisma.RefreshTokenUncheckedUpdateManyWithoutAdvisorNestedInput
 }
 
 
@@ -501,10 +584,12 @@ export type AdvisorUncheckedUpdateWithoutRefreshTokensInput = {
 
 export type AdvisorCountOutputType = {
   refreshTokens: number
+  clients: number
 }
 
 export type AdvisorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   refreshTokens?: boolean | AdvisorCountOutputTypeCountRefreshTokensArgs
+  clients?: boolean | AdvisorCountOutputTypeCountClientsArgs
 }
 
 /**
@@ -524,6 +609,13 @@ export type AdvisorCountOutputTypeCountRefreshTokensArgs<ExtArgs extends runtime
   where?: Prisma.RefreshTokenWhereInput
 }
 
+/**
+ * AdvisorCountOutputType without action
+ */
+export type AdvisorCountOutputTypeCountClientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientWhereInput
+}
+
 
 export type AdvisorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -534,6 +626,7 @@ export type AdvisorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   role?: boolean
   createdAt?: boolean
   refreshTokens?: boolean | Prisma.Advisor$refreshTokensArgs<ExtArgs>
+  clients?: boolean | Prisma.Advisor$clientsArgs<ExtArgs>
   _count?: boolean | Prisma.AdvisorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["advisor"]>
 
@@ -570,6 +663,7 @@ export type AdvisorSelectScalar = {
 export type AdvisorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "avatarUrl" | "role" | "createdAt", ExtArgs["result"]["advisor"]>
 export type AdvisorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   refreshTokens?: boolean | Prisma.Advisor$refreshTokensArgs<ExtArgs>
+  clients?: boolean | Prisma.Advisor$clientsArgs<ExtArgs>
   _count?: boolean | Prisma.AdvisorCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AdvisorIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -579,6 +673,7 @@ export type $AdvisorPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Advisor"
   objects: {
     refreshTokens: Prisma.$RefreshTokenPayload<ExtArgs>[]
+    clients: Prisma.$ClientPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -983,6 +1078,7 @@ readonly fields: AdvisorFieldRefs;
 export interface Prisma__AdvisorClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   refreshTokens<T extends Prisma.Advisor$refreshTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Advisor$refreshTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clients<T extends Prisma.Advisor$clientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Advisor$clientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1433,6 +1529,30 @@ export type Advisor$refreshTokensArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.RefreshTokenScalarFieldEnum | Prisma.RefreshTokenScalarFieldEnum[]
+}
+
+/**
+ * Advisor.clients
+ */
+export type Advisor$clientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Client
+   */
+  select?: Prisma.ClientSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Client
+   */
+  omit?: Prisma.ClientOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientInclude<ExtArgs> | null
+  where?: Prisma.ClientWhereInput
+  orderBy?: Prisma.ClientOrderByWithRelationInput | Prisma.ClientOrderByWithRelationInput[]
+  cursor?: Prisma.ClientWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientScalarFieldEnum | Prisma.ClientScalarFieldEnum[]
 }
 
 /**

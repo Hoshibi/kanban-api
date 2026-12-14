@@ -252,6 +252,7 @@ export type KanbanStageWhereInput = {
   colorAccent?: Prisma.StringNullableFilter<"KanbanStage"> | string | null
   badgeBg?: Prisma.StringNullableFilter<"KanbanStage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"KanbanStage"> | Date | string
+  clients?: Prisma.ClientListRelationFilter
 }
 
 export type KanbanStageOrderByWithRelationInput = {
@@ -264,6 +265,7 @@ export type KanbanStageOrderByWithRelationInput = {
   colorAccent?: Prisma.SortOrderInput | Prisma.SortOrder
   badgeBg?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  clients?: Prisma.ClientOrderByRelationAggregateInput
 }
 
 export type KanbanStageWhereUniqueInput = Prisma.AtLeast<{
@@ -279,6 +281,7 @@ export type KanbanStageWhereUniqueInput = Prisma.AtLeast<{
   colorAccent?: Prisma.StringNullableFilter<"KanbanStage"> | string | null
   badgeBg?: Prisma.StringNullableFilter<"KanbanStage"> | string | null
   createdAt?: Prisma.DateTimeFilter<"KanbanStage"> | Date | string
+  clients?: Prisma.ClientListRelationFilter
 }, "id" | "slug" | "position">
 
 export type KanbanStageOrderByWithAggregationInput = {
@@ -322,6 +325,7 @@ export type KanbanStageCreateInput = {
   colorAccent?: string | null
   badgeBg?: string | null
   createdAt?: Date | string
+  clients?: Prisma.ClientCreateNestedManyWithoutStageInput
 }
 
 export type KanbanStageUncheckedCreateInput = {
@@ -334,6 +338,7 @@ export type KanbanStageUncheckedCreateInput = {
   colorAccent?: string | null
   badgeBg?: string | null
   createdAt?: Date | string
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutStageInput
 }
 
 export type KanbanStageUpdateInput = {
@@ -345,6 +350,7 @@ export type KanbanStageUpdateInput = {
   colorAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   badgeBg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clients?: Prisma.ClientUpdateManyWithoutStageNestedInput
 }
 
 export type KanbanStageUncheckedUpdateInput = {
@@ -357,6 +363,7 @@ export type KanbanStageUncheckedUpdateInput = {
   colorAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   badgeBg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutStageNestedInput
 }
 
 export type KanbanStageCreateManyInput = {
@@ -440,6 +447,116 @@ export type KanbanStageSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
 }
 
+export type KanbanStageScalarRelationFilter = {
+  is?: Prisma.KanbanStageWhereInput
+  isNot?: Prisma.KanbanStageWhereInput
+}
+
+export type KanbanStageCreateNestedOneWithoutClientsInput = {
+  create?: Prisma.XOR<Prisma.KanbanStageCreateWithoutClientsInput, Prisma.KanbanStageUncheckedCreateWithoutClientsInput>
+  connectOrCreate?: Prisma.KanbanStageCreateOrConnectWithoutClientsInput
+  connect?: Prisma.KanbanStageWhereUniqueInput
+}
+
+export type KanbanStageUpdateOneRequiredWithoutClientsNestedInput = {
+  create?: Prisma.XOR<Prisma.KanbanStageCreateWithoutClientsInput, Prisma.KanbanStageUncheckedCreateWithoutClientsInput>
+  connectOrCreate?: Prisma.KanbanStageCreateOrConnectWithoutClientsInput
+  upsert?: Prisma.KanbanStageUpsertWithoutClientsInput
+  connect?: Prisma.KanbanStageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KanbanStageUpdateToOneWithWhereWithoutClientsInput, Prisma.KanbanStageUpdateWithoutClientsInput>, Prisma.KanbanStageUncheckedUpdateWithoutClientsInput>
+}
+
+export type KanbanStageCreateWithoutClientsInput = {
+  slug: string
+  title: string
+  description?: string | null
+  position: number
+  colorBorder?: string | null
+  colorAccent?: string | null
+  badgeBg?: string | null
+  createdAt?: Date | string
+}
+
+export type KanbanStageUncheckedCreateWithoutClientsInput = {
+  id?: number
+  slug: string
+  title: string
+  description?: string | null
+  position: number
+  colorBorder?: string | null
+  colorAccent?: string | null
+  badgeBg?: string | null
+  createdAt?: Date | string
+}
+
+export type KanbanStageCreateOrConnectWithoutClientsInput = {
+  where: Prisma.KanbanStageWhereUniqueInput
+  create: Prisma.XOR<Prisma.KanbanStageCreateWithoutClientsInput, Prisma.KanbanStageUncheckedCreateWithoutClientsInput>
+}
+
+export type KanbanStageUpsertWithoutClientsInput = {
+  update: Prisma.XOR<Prisma.KanbanStageUpdateWithoutClientsInput, Prisma.KanbanStageUncheckedUpdateWithoutClientsInput>
+  create: Prisma.XOR<Prisma.KanbanStageCreateWithoutClientsInput, Prisma.KanbanStageUncheckedCreateWithoutClientsInput>
+  where?: Prisma.KanbanStageWhereInput
+}
+
+export type KanbanStageUpdateToOneWithWhereWithoutClientsInput = {
+  where?: Prisma.KanbanStageWhereInput
+  data: Prisma.XOR<Prisma.KanbanStageUpdateWithoutClientsInput, Prisma.KanbanStageUncheckedUpdateWithoutClientsInput>
+}
+
+export type KanbanStageUpdateWithoutClientsInput = {
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  colorBorder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  colorAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  badgeBg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type KanbanStageUncheckedUpdateWithoutClientsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  colorBorder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  colorAccent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  badgeBg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type KanbanStageCountOutputType
+ */
+
+export type KanbanStageCountOutputType = {
+  clients: number
+}
+
+export type KanbanStageCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  clients?: boolean | KanbanStageCountOutputTypeCountClientsArgs
+}
+
+/**
+ * KanbanStageCountOutputType without action
+ */
+export type KanbanStageCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KanbanStageCountOutputType
+   */
+  select?: Prisma.KanbanStageCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * KanbanStageCountOutputType without action
+ */
+export type KanbanStageCountOutputTypeCountClientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClientWhereInput
+}
 
 
 export type KanbanStageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -452,6 +569,8 @@ export type KanbanStageSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   colorAccent?: boolean
   badgeBg?: boolean
   createdAt?: boolean
+  clients?: boolean | Prisma.KanbanStage$clientsArgs<ExtArgs>
+  _count?: boolean | Prisma.KanbanStageCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["kanbanStage"]>
 
 export type KanbanStageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -491,10 +610,18 @@ export type KanbanStageSelectScalar = {
 }
 
 export type KanbanStageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "title" | "description" | "position" | "colorBorder" | "colorAccent" | "badgeBg" | "createdAt", ExtArgs["result"]["kanbanStage"]>
+export type KanbanStageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  clients?: boolean | Prisma.KanbanStage$clientsArgs<ExtArgs>
+  _count?: boolean | Prisma.KanbanStageCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type KanbanStageIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type KanbanStageIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $KanbanStagePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "KanbanStage"
-  objects: {}
+  objects: {
+    clients: Prisma.$ClientPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     slug: string
@@ -899,6 +1026,7 @@ readonly fields: KanbanStageFieldRefs;
  */
 export interface Prisma__KanbanStageClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  clients<T extends Prisma.KanbanStage$clientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KanbanStage$clientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -954,6 +1082,10 @@ export type KanbanStageFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
+  /**
    * Filter, which KanbanStage to fetch.
    */
   where: Prisma.KanbanStageWhereUniqueInput
@@ -972,6 +1104,10 @@ export type KanbanStageFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
+  /**
    * Filter, which KanbanStage to fetch.
    */
   where: Prisma.KanbanStageWhereUniqueInput
@@ -989,6 +1125,10 @@ export type KanbanStageFindFirstArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the KanbanStage
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
   /**
    * Filter, which KanbanStage to fetch.
    */
@@ -1038,6 +1178,10 @@ export type KanbanStageFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
+  /**
    * Filter, which KanbanStage to fetch.
    */
   where?: Prisma.KanbanStageWhereInput
@@ -1085,6 +1229,10 @@ export type KanbanStageFindManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the KanbanStage
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
   /**
    * Filter, which KanbanStages to fetch.
    */
@@ -1134,6 +1282,10 @@ export type KanbanStageCreateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
+  /**
    * The data needed to create a KanbanStage.
    */
   data: Prisma.XOR<Prisma.KanbanStageCreateInput, Prisma.KanbanStageUncheckedCreateInput>
@@ -1181,6 +1333,10 @@ export type KanbanStageUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the KanbanStage
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
   /**
    * The data needed to update a KanbanStage.
    */
@@ -1248,6 +1404,10 @@ export type KanbanStageUpsertArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
+  /**
    * The filter to search for the KanbanStage to update in case it exists.
    */
   where: Prisma.KanbanStageWhereUniqueInput
@@ -1274,6 +1434,10 @@ export type KanbanStageDeleteArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
+  /**
    * Filter which KanbanStage to delete.
    */
   where: Prisma.KanbanStageWhereUniqueInput
@@ -1294,6 +1458,30 @@ export type KanbanStageDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * KanbanStage.clients
+ */
+export type KanbanStage$clientsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Client
+   */
+  select?: Prisma.ClientSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Client
+   */
+  omit?: Prisma.ClientOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientInclude<ExtArgs> | null
+  where?: Prisma.ClientWhereInput
+  orderBy?: Prisma.ClientOrderByWithRelationInput | Prisma.ClientOrderByWithRelationInput[]
+  cursor?: Prisma.ClientWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClientScalarFieldEnum | Prisma.ClientScalarFieldEnum[]
+}
+
+/**
  * KanbanStage without action
  */
 export type KanbanStageDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1305,4 +1493,8 @@ export type KanbanStageDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the KanbanStage
    */
   omit?: Prisma.KanbanStageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KanbanStageInclude<ExtArgs> | null
 }

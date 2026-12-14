@@ -15,6 +15,20 @@ enum AdvisorRole {
   admin
 }
 
+enum RelationshipType {
+  lead
+  prospect
+  client
+  inactive
+}
+
+enum ClientPriority {
+  Low
+  Normal
+  High
+  Critical
+}
+
 model Advisor {
   id           Int           @id @default(autoincrement())
   name         String        @db.VarChar(150)
@@ -24,6 +38,7 @@ model Advisor {
   role         AdvisorRole   @default(advisor)
   createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamp(6)
   refreshTokens RefreshToken[]
+  clients      Client[]
 
   @@map("advisors")
 }
@@ -58,5 +73,37 @@ model KanbanStage {
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
+  clients Client[]
+
   @@map("kanban_stages")
+}
+
+model Client {
+  id                          Int               @id @default(autoincrement())
+  advisorId                   Int               @map("advisor_id")
+  stageId                     Int               @map("stage_id")
+  name                        String            @db.VarChar(150)
+  relationshipType            RelationshipType  @default(lead) @map("relationship_type")
+  email                       String?           @db.VarChar(150)
+  phone                       String?           @db.VarChar(30)
+  preferredContactChannel     String?           @map("preferred_contact_channel") @db.VarChar(50)
+  leadSource                  String?           @map("lead_source") @db.VarChar(100)
+  leadSourceDetail            String?           @map("lead_source_detail") @db.VarChar(255)
+  priority                    ClientPriority    @default(Normal)
+  primaryGoalSummary          String?           @map("primary_goal_summary") @db.Text
+  notes                       String?           @db.Text
+  conversionProbability       Decimal?          @map("conversion_probability") @db.Decimal(5, 2)
+  lastContactAt               DateTime?         @map("last_contact_at") @db.Timestamptz(3)
+  createdAt                   DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt                   DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+  archivedAt                  DateTime?         @map("archived_at") @db.Timestamptz(3)
+
+  advisor Advisor       @relation(fields: [advisorId], references: [id], onDelete: Cascade)
+  stage   KanbanStage   @relation(fields: [stageId], references: [id], onDelete: Restrict)
+
+  @@index([advisorId, stageId])
+  @@index([advisorId, priority])
+  @@index([advisorId, relationshipType])
+  @@index([advisorId, lastContactAt])
+  @@map("clients")
 }

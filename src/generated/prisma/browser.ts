@@ -32,3 +32,8 @@ export type RefreshToken = Prisma.RefreshTokenModel
  * 
  */
 export type KanbanStage = Prisma.KanbanStageModel
+/**
+ * Model Client
+ * 
+ */
+export type Client = Prisma.ClientModel
