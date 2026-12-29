@@ -38,6 +38,7 @@ export type RefreshTokenSumAggregateOutputType = {
 
 export type RefreshTokenMinAggregateOutputType = {
   id: number | null
+  jti: string | null
   tokenHash: string | null
   advisorId: number | null
   userAgent: string | null
@@ -50,6 +51,7 @@ export type RefreshTokenMinAggregateOutputType = {
 
 export type RefreshTokenMaxAggregateOutputType = {
   id: number | null
+  jti: string | null
   tokenHash: string | null
   advisorId: number | null
   userAgent: string | null
@@ -62,6 +64,7 @@ export type RefreshTokenMaxAggregateOutputType = {
 
 export type RefreshTokenCountAggregateOutputType = {
   id: number
+  jti: number
   tokenHash: number
   advisorId: number
   userAgent: number
@@ -86,6 +89,7 @@ export type RefreshTokenSumAggregateInputType = {
 
 export type RefreshTokenMinAggregateInputType = {
   id?: true
+  jti?: true
   tokenHash?: true
   advisorId?: true
   userAgent?: true
@@ -98,6 +102,7 @@ export type RefreshTokenMinAggregateInputType = {
 
 export type RefreshTokenMaxAggregateInputType = {
   id?: true
+  jti?: true
   tokenHash?: true
   advisorId?: true
   userAgent?: true
@@ -110,6 +115,7 @@ export type RefreshTokenMaxAggregateInputType = {
 
 export type RefreshTokenCountAggregateInputType = {
   id?: true
+  jti?: true
   tokenHash?: true
   advisorId?: true
   userAgent?: true
@@ -209,6 +215,7 @@ export type RefreshTokenGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 
 export type RefreshTokenGroupByOutputType = {
   id: number
+  jti: string
   tokenHash: string
   advisorId: number
   userAgent: string | null
@@ -244,6 +251,7 @@ export type RefreshTokenWhereInput = {
   OR?: Prisma.RefreshTokenWhereInput[]
   NOT?: Prisma.RefreshTokenWhereInput | Prisma.RefreshTokenWhereInput[]
   id?: Prisma.IntFilter<"RefreshToken"> | number
+  jti?: Prisma.StringFilter<"RefreshToken"> | string
   tokenHash?: Prisma.StringFilter<"RefreshToken"> | string
   advisorId?: Prisma.IntFilter<"RefreshToken"> | number
   userAgent?: Prisma.StringNullableFilter<"RefreshToken"> | string | null
@@ -257,6 +265,7 @@ export type RefreshTokenWhereInput = {
 
 export type RefreshTokenOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  jti?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -270,10 +279,11 @@ export type RefreshTokenOrderByWithRelationInput = {
 
 export type RefreshTokenWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  tokenHash?: string
+  jti?: string
   AND?: Prisma.RefreshTokenWhereInput | Prisma.RefreshTokenWhereInput[]
   OR?: Prisma.RefreshTokenWhereInput[]
   NOT?: Prisma.RefreshTokenWhereInput | Prisma.RefreshTokenWhereInput[]
+  tokenHash?: Prisma.StringFilter<"RefreshToken"> | string
   advisorId?: Prisma.IntFilter<"RefreshToken"> | number
   userAgent?: Prisma.StringNullableFilter<"RefreshToken"> | string | null
   ip?: Prisma.StringNullableFilter<"RefreshToken"> | string | null
@@ -282,10 +292,11 @@ export type RefreshTokenWhereUniqueInput = Prisma.AtLeast<{
   revokedAt?: Prisma.DateTimeNullableFilter<"RefreshToken"> | Date | string | null
   replacedByTokenHash?: Prisma.StringNullableFilter<"RefreshToken"> | string | null
   advisor?: Prisma.XOR<Prisma.AdvisorScalarRelationFilter, Prisma.AdvisorWhereInput>
-}, "id" | "tokenHash">
+}, "id" | "jti">
 
 export type RefreshTokenOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  jti?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -306,6 +317,7 @@ export type RefreshTokenScalarWhereWithAggregatesInput = {
   OR?: Prisma.RefreshTokenScalarWhereWithAggregatesInput[]
   NOT?: Prisma.RefreshTokenScalarWhereWithAggregatesInput | Prisma.RefreshTokenScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"RefreshToken"> | number
+  jti?: Prisma.StringWithAggregatesFilter<"RefreshToken"> | string
   tokenHash?: Prisma.StringWithAggregatesFilter<"RefreshToken"> | string
   advisorId?: Prisma.IntWithAggregatesFilter<"RefreshToken"> | number
   userAgent?: Prisma.StringNullableWithAggregatesFilter<"RefreshToken"> | string | null
@@ -317,6 +329,7 @@ export type RefreshTokenScalarWhereWithAggregatesInput = {
 }
 
 export type RefreshTokenCreateInput = {
+  jti: string
   tokenHash: string
   userAgent?: string | null
   ip?: string | null
@@ -329,6 +342,7 @@ export type RefreshTokenCreateInput = {
 
 export type RefreshTokenUncheckedCreateInput = {
   id?: number
+  jti: string
   tokenHash: string
   advisorId: number
   userAgent?: string | null
@@ -340,6 +354,7 @@ export type RefreshTokenUncheckedCreateInput = {
 }
 
 export type RefreshTokenUpdateInput = {
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -352,6 +367,7 @@ export type RefreshTokenUpdateInput = {
 
 export type RefreshTokenUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   advisorId?: Prisma.IntFieldUpdateOperationsInput | number
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -364,6 +380,7 @@ export type RefreshTokenUncheckedUpdateInput = {
 
 export type RefreshTokenCreateManyInput = {
   id?: number
+  jti: string
   tokenHash: string
   advisorId: number
   userAgent?: string | null
@@ -375,6 +392,7 @@ export type RefreshTokenCreateManyInput = {
 }
 
 export type RefreshTokenUpdateManyMutationInput = {
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -386,6 +404,7 @@ export type RefreshTokenUpdateManyMutationInput = {
 
 export type RefreshTokenUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   advisorId?: Prisma.IntFieldUpdateOperationsInput | number
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -408,6 +427,7 @@ export type RefreshTokenOrderByRelationAggregateInput = {
 
 export type RefreshTokenCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  jti?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
@@ -425,6 +445,7 @@ export type RefreshTokenAvgOrderByAggregateInput = {
 
 export type RefreshTokenMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  jti?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
@@ -437,6 +458,7 @@ export type RefreshTokenMaxOrderByAggregateInput = {
 
 export type RefreshTokenMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  jti?: Prisma.SortOrder
   tokenHash?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
@@ -499,6 +521,7 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 }
 
 export type RefreshTokenCreateWithoutAdvisorInput = {
+  jti: string
   tokenHash: string
   userAgent?: string | null
   ip?: string | null
@@ -510,6 +533,7 @@ export type RefreshTokenCreateWithoutAdvisorInput = {
 
 export type RefreshTokenUncheckedCreateWithoutAdvisorInput = {
   id?: number
+  jti: string
   tokenHash: string
   userAgent?: string | null
   ip?: string | null
@@ -550,6 +574,7 @@ export type RefreshTokenScalarWhereInput = {
   OR?: Prisma.RefreshTokenScalarWhereInput[]
   NOT?: Prisma.RefreshTokenScalarWhereInput | Prisma.RefreshTokenScalarWhereInput[]
   id?: Prisma.IntFilter<"RefreshToken"> | number
+  jti?: Prisma.StringFilter<"RefreshToken"> | string
   tokenHash?: Prisma.StringFilter<"RefreshToken"> | string
   advisorId?: Prisma.IntFilter<"RefreshToken"> | number
   userAgent?: Prisma.StringNullableFilter<"RefreshToken"> | string | null
@@ -562,6 +587,7 @@ export type RefreshTokenScalarWhereInput = {
 
 export type RefreshTokenCreateManyAdvisorInput = {
   id?: number
+  jti: string
   tokenHash: string
   userAgent?: string | null
   ip?: string | null
@@ -572,6 +598,7 @@ export type RefreshTokenCreateManyAdvisorInput = {
 }
 
 export type RefreshTokenUpdateWithoutAdvisorInput = {
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -583,6 +610,7 @@ export type RefreshTokenUpdateWithoutAdvisorInput = {
 
 export type RefreshTokenUncheckedUpdateWithoutAdvisorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -594,6 +622,7 @@ export type RefreshTokenUncheckedUpdateWithoutAdvisorInput = {
 
 export type RefreshTokenUncheckedUpdateManyWithoutAdvisorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  jti?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ip?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -607,6 +636,7 @@ export type RefreshTokenUncheckedUpdateManyWithoutAdvisorInput = {
 
 export type RefreshTokenSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  jti?: boolean
   tokenHash?: boolean
   advisorId?: boolean
   userAgent?: boolean
@@ -620,6 +650,7 @@ export type RefreshTokenSelect<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type RefreshTokenSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  jti?: boolean
   tokenHash?: boolean
   advisorId?: boolean
   userAgent?: boolean
@@ -633,6 +664,7 @@ export type RefreshTokenSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
 
 export type RefreshTokenSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  jti?: boolean
   tokenHash?: boolean
   advisorId?: boolean
   userAgent?: boolean
@@ -646,6 +678,7 @@ export type RefreshTokenSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
 
 export type RefreshTokenSelectScalar = {
   id?: boolean
+  jti?: boolean
   tokenHash?: boolean
   advisorId?: boolean
   userAgent?: boolean
@@ -656,7 +689,7 @@ export type RefreshTokenSelectScalar = {
   replacedByTokenHash?: boolean
 }
 
-export type RefreshTokenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tokenHash" | "advisorId" | "userAgent" | "ip" | "expiresAt" | "createdAt" | "revokedAt" | "replacedByTokenHash", ExtArgs["result"]["refreshToken"]>
+export type RefreshTokenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "jti" | "tokenHash" | "advisorId" | "userAgent" | "ip" | "expiresAt" | "createdAt" | "revokedAt" | "replacedByTokenHash", ExtArgs["result"]["refreshToken"]>
 export type RefreshTokenInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   advisor?: boolean | Prisma.AdvisorDefaultArgs<ExtArgs>
 }
@@ -674,6 +707,7 @@ export type $RefreshTokenPayload<ExtArgs extends runtime.Types.Extensions.Intern
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    jti: string
     tokenHash: string
     advisorId: number
     userAgent: string | null
@@ -1107,6 +1141,7 @@ export interface Prisma__RefreshTokenClient<T, Null = never, ExtArgs extends run
  */
 export interface RefreshTokenFieldRefs {
   readonly id: Prisma.FieldRef<"RefreshToken", 'Int'>
+  readonly jti: Prisma.FieldRef<"RefreshToken", 'String'>
   readonly tokenHash: Prisma.FieldRef<"RefreshToken", 'String'>
   readonly advisorId: Prisma.FieldRef<"RefreshToken", 'Int'>
   readonly userAgent: Prisma.FieldRef<"RefreshToken", 'String'>

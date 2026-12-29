@@ -770,6 +770,7 @@ export type AdvisorScalarFieldEnum = (typeof AdvisorScalarFieldEnum)[keyof typeo
 
 export const RefreshTokenScalarFieldEnum = {
   id: 'id',
+  jti: 'jti',
   tokenHash: 'tokenHash',
   advisorId: 'advisorId',
   userAgent: 'userAgent',

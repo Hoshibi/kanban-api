@@ -45,7 +45,8 @@ model Advisor {
 
 model RefreshToken {
   id        Int      @id @default(autoincrement())
-  tokenHash String   @unique @map("token_hash") @db.VarChar(255)
+  jti       String   @unique @map("jti") @db.VarChar(36)
+  tokenHash String   @map("token_hash") @db.VarChar(255)
   advisorId Int      @map("advisor_id")
   userAgent String?  @map("user_agent") @db.VarChar(500)
   ip        String?  @db.VarChar(45)
