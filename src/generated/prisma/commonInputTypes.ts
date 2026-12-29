@@ -186,13 +186,6 @@ export type EnumRelationshipTypeFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumRelationshipTypeFilter<$PrismaModel> | $Enums.RelationshipType
 }
 
-export type EnumClientPriorityFilter<$PrismaModel = never> = {
-  equals?: $Enums.ClientPriority | Prisma.EnumClientPriorityFieldRefInput<$PrismaModel>
-  in?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel> | $Enums.ClientPriority
-}
-
 export type DecimalNullableFilter<$PrismaModel = never> = {
   equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel> | null
   in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel> | null
@@ -204,6 +197,13 @@ export type DecimalNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDecimalNullableFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
+export type EnumClientPriorityFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClientPriority | Prisma.EnumClientPriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel> | $Enums.ClientPriority
+}
+
 export type EnumRelationshipTypeWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.RelationshipType | Prisma.EnumRelationshipTypeFieldRefInput<$PrismaModel>
   in?: $Enums.RelationshipType[] | Prisma.ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
@@ -212,16 +212,6 @@ export type EnumRelationshipTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRelationshipTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRelationshipTypeFilter<$PrismaModel>
-}
-
-export type EnumClientPriorityWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ClientPriority | Prisma.EnumClientPriorityFieldRefInput<$PrismaModel>
-  in?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumClientPriorityWithAggregatesFilter<$PrismaModel> | $Enums.ClientPriority
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel>
 }
 
 export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -238,6 +228,16 @@ export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedDecimalNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDecimalNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDecimalNullableFilter<$PrismaModel>
+}
+
+export type EnumClientPriorityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClientPriority | Prisma.EnumClientPriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClientPriorityWithAggregatesFilter<$PrismaModel> | $Enums.ClientPriority
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel>
 }
 
 export type NestedIntFilter<$PrismaModel = never> = {
@@ -425,13 +425,6 @@ export type NestedEnumRelationshipTypeFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumRelationshipTypeFilter<$PrismaModel> | $Enums.RelationshipType
 }
 
-export type NestedEnumClientPriorityFilter<$PrismaModel = never> = {
-  equals?: $Enums.ClientPriority | Prisma.EnumClientPriorityFieldRefInput<$PrismaModel>
-  in?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel> | $Enums.ClientPriority
-}
-
 export type NestedDecimalNullableFilter<$PrismaModel = never> = {
   equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel> | null
   in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel> | null
@@ -443,6 +436,13 @@ export type NestedDecimalNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDecimalNullableFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
+export type NestedEnumClientPriorityFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClientPriority | Prisma.EnumClientPriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel> | $Enums.ClientPriority
+}
+
 export type NestedEnumRelationshipTypeWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.RelationshipType | Prisma.EnumRelationshipTypeFieldRefInput<$PrismaModel>
   in?: $Enums.RelationshipType[] | Prisma.ListEnumRelationshipTypeFieldRefInput<$PrismaModel>
@@ -451,16 +451,6 @@ export type NestedEnumRelationshipTypeWithAggregatesFilter<$PrismaModel = never>
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRelationshipTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRelationshipTypeFilter<$PrismaModel>
-}
-
-export type NestedEnumClientPriorityWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ClientPriority | Prisma.EnumClientPriorityFieldRefInput<$PrismaModel>
-  in?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumClientPriorityWithAggregatesFilter<$PrismaModel> | $Enums.ClientPriority
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel>
 }
 
 export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -477,6 +467,16 @@ export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedDecimalNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDecimalNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDecimalNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumClientPriorityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClientPriority | Prisma.EnumClientPriorityFieldRefInput<$PrismaModel>
+  in?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClientPriority[] | Prisma.ListEnumClientPriorityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClientPriorityWithAggregatesFilter<$PrismaModel> | $Enums.ClientPriority
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumClientPriorityFilter<$PrismaModel>
 }
 
 

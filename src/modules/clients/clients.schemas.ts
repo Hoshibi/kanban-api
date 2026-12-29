@@ -20,6 +20,7 @@ export const clientSchema = z
       .max(255)
       .nullable()
       .openapi({ example: "Indicado por Maria Santos" }),
+    capturePotential: z.number().nonnegative().nullable().openapi({ example: 150000.0 }),
     priority: clientPriorityEnum.openapi({ example: "Normal" }),
     primaryGoalSummary: z
       .string()
@@ -76,6 +77,7 @@ export const createClientBodySchema = z
     primaryGoalSummary: z.string().optional().nullable(),
     notes: z.string().optional().nullable(),
     conversionProbability: z.number().min(0).max(100).optional().nullable(),
+    capturePotential: z.number().nonnegative().optional().nullable(),
   })
   .openapi("CreateClientBody");
 
@@ -94,6 +96,7 @@ export const updateClientBodySchema = z
     notes: z.string().optional().nullable(),
     conversionProbability: z.number().min(0).max(100).optional().nullable(),
     lastContactAt: z.string().datetime().optional().nullable(),
+    capturePotential: z.number().nonnegative().optional().nullable(),
   })
   .openapi("UpdateClientBody");
 

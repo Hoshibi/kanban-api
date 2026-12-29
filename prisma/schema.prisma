@@ -83,13 +83,11 @@ model Client {
   id                          Int               @id @default(autoincrement())
   advisorId                   Int               @map("advisor_id")
   stageId                     Int               @map("stage_id")
-  name                        String            @db.VarChar(150)
   relationshipType            RelationshipType  @default(lead) @map("relationship_type")
-  email                       String?           @db.VarChar(150)
-  phone                       String?           @db.VarChar(30)
   preferredContactChannel     String?           @map("preferred_contact_channel") @db.VarChar(50)
   leadSource                  String?           @map("lead_source") @db.VarChar(100)
-  leadSourceDetail            String?           @map("lead_source_detail") @db.VarChar(255)
+  leadSourceDetail            String?           @map("lead_source_detail") @db.Text
+  capturePotential            Decimal?          @map("capture_potential") @db.Decimal(18, 2)
   priority                    ClientPriority    @default(Normal)
   primaryGoalSummary          String?           @map("primary_goal_summary") @db.Text
   notes                       String?           @db.Text
@@ -99,12 +97,25 @@ model Client {
   updatedAt                   DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
   archivedAt                  DateTime?         @map("archived_at") @db.Timestamptz(3)
 
-  advisor Advisor       @relation(fields: [advisorId], references: [id], onDelete: Cascade)
-  stage   KanbanStage   @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  advisor              Advisor           @relation(fields: [advisorId], references: [id], onDelete: Cascade)
+  stage                KanbanStage       @relation(fields: [stageId], references: [id], onDelete: Restrict)
+  personalData         ClientPersonalData?
 
   @@index([advisorId, stageId])
   @@index([advisorId, priority])
   @@index([advisorId, relationshipType])
   @@index([advisorId, lastContactAt])
   @@map("clients")
+}
+
+model ClientPersonalData {
+  clientId   Int      @map("client_id")
+  name       String   @db.VarChar(200)
+  email      String?  @db.VarChar(255)
+  phone      String?  @db.VarChar(30)
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@id([clientId])
+  @@map("client_personal_data")
 }

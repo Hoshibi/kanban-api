@@ -30,6 +30,7 @@ export type ClientAvgAggregateOutputType = {
   id: number | null
   advisorId: number | null
   stageId: number | null
+  capturePotential: runtime.Decimal | null
   conversionProbability: runtime.Decimal | null
 }
 
@@ -37,6 +38,7 @@ export type ClientSumAggregateOutputType = {
   id: number | null
   advisorId: number | null
   stageId: number | null
+  capturePotential: runtime.Decimal | null
   conversionProbability: runtime.Decimal | null
 }
 
@@ -44,13 +46,11 @@ export type ClientMinAggregateOutputType = {
   id: number | null
   advisorId: number | null
   stageId: number | null
-  name: string | null
   relationshipType: $Enums.RelationshipType | null
-  email: string | null
-  phone: string | null
   preferredContactChannel: string | null
   leadSource: string | null
   leadSourceDetail: string | null
+  capturePotential: runtime.Decimal | null
   priority: $Enums.ClientPriority | null
   primaryGoalSummary: string | null
   notes: string | null
@@ -65,13 +65,11 @@ export type ClientMaxAggregateOutputType = {
   id: number | null
   advisorId: number | null
   stageId: number | null
-  name: string | null
   relationshipType: $Enums.RelationshipType | null
-  email: string | null
-  phone: string | null
   preferredContactChannel: string | null
   leadSource: string | null
   leadSourceDetail: string | null
+  capturePotential: runtime.Decimal | null
   priority: $Enums.ClientPriority | null
   primaryGoalSummary: string | null
   notes: string | null
@@ -86,13 +84,11 @@ export type ClientCountAggregateOutputType = {
   id: number
   advisorId: number
   stageId: number
-  name: number
   relationshipType: number
-  email: number
-  phone: number
   preferredContactChannel: number
   leadSource: number
   leadSourceDetail: number
+  capturePotential: number
   priority: number
   primaryGoalSummary: number
   notes: number
@@ -109,6 +105,7 @@ export type ClientAvgAggregateInputType = {
   id?: true
   advisorId?: true
   stageId?: true
+  capturePotential?: true
   conversionProbability?: true
 }
 
@@ -116,6 +113,7 @@ export type ClientSumAggregateInputType = {
   id?: true
   advisorId?: true
   stageId?: true
+  capturePotential?: true
   conversionProbability?: true
 }
 
@@ -123,13 +121,11 @@ export type ClientMinAggregateInputType = {
   id?: true
   advisorId?: true
   stageId?: true
-  name?: true
   relationshipType?: true
-  email?: true
-  phone?: true
   preferredContactChannel?: true
   leadSource?: true
   leadSourceDetail?: true
+  capturePotential?: true
   priority?: true
   primaryGoalSummary?: true
   notes?: true
@@ -144,13 +140,11 @@ export type ClientMaxAggregateInputType = {
   id?: true
   advisorId?: true
   stageId?: true
-  name?: true
   relationshipType?: true
-  email?: true
-  phone?: true
   preferredContactChannel?: true
   leadSource?: true
   leadSourceDetail?: true
+  capturePotential?: true
   priority?: true
   primaryGoalSummary?: true
   notes?: true
@@ -165,13 +159,11 @@ export type ClientCountAggregateInputType = {
   id?: true
   advisorId?: true
   stageId?: true
-  name?: true
   relationshipType?: true
-  email?: true
-  phone?: true
   preferredContactChannel?: true
   leadSource?: true
   leadSourceDetail?: true
+  capturePotential?: true
   priority?: true
   primaryGoalSummary?: true
   notes?: true
@@ -273,13 +265,11 @@ export type ClientGroupByOutputType = {
   id: number
   advisorId: number
   stageId: number
-  name: string
   relationshipType: $Enums.RelationshipType
-  email: string | null
-  phone: string | null
   preferredContactChannel: string | null
   leadSource: string | null
   leadSourceDetail: string | null
+  capturePotential: runtime.Decimal | null
   priority: $Enums.ClientPriority
   primaryGoalSummary: string | null
   notes: string | null
@@ -317,13 +307,11 @@ export type ClientWhereInput = {
   id?: Prisma.IntFilter<"Client"> | number
   advisorId?: Prisma.IntFilter<"Client"> | number
   stageId?: Prisma.IntFilter<"Client"> | number
-  name?: Prisma.StringFilter<"Client"> | string
   relationshipType?: Prisma.EnumRelationshipTypeFilter<"Client"> | $Enums.RelationshipType
-  email?: Prisma.StringNullableFilter<"Client"> | string | null
-  phone?: Prisma.StringNullableFilter<"Client"> | string | null
   preferredContactChannel?: Prisma.StringNullableFilter<"Client"> | string | null
   leadSource?: Prisma.StringNullableFilter<"Client"> | string | null
   leadSourceDetail?: Prisma.StringNullableFilter<"Client"> | string | null
+  capturePotential?: Prisma.DecimalNullableFilter<"Client"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFilter<"Client"> | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.StringNullableFilter<"Client"> | string | null
   notes?: Prisma.StringNullableFilter<"Client"> | string | null
@@ -334,19 +322,18 @@ export type ClientWhereInput = {
   archivedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
   advisor?: Prisma.XOR<Prisma.AdvisorScalarRelationFilter, Prisma.AdvisorWhereInput>
   stage?: Prisma.XOR<Prisma.KanbanStageScalarRelationFilter, Prisma.KanbanStageWhereInput>
+  personalData?: Prisma.XOR<Prisma.ClientPersonalDataNullableScalarRelationFilter, Prisma.ClientPersonalDataWhereInput> | null
 }
 
 export type ClientOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   stageId?: Prisma.SortOrder
-  name?: Prisma.SortOrder
   relationshipType?: Prisma.SortOrder
-  email?: Prisma.SortOrderInput | Prisma.SortOrder
-  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   preferredContactChannel?: Prisma.SortOrderInput | Prisma.SortOrder
   leadSource?: Prisma.SortOrderInput | Prisma.SortOrder
   leadSourceDetail?: Prisma.SortOrderInput | Prisma.SortOrder
+  capturePotential?: Prisma.SortOrderInput | Prisma.SortOrder
   priority?: Prisma.SortOrder
   primaryGoalSummary?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -357,6 +344,7 @@ export type ClientOrderByWithRelationInput = {
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   advisor?: Prisma.AdvisorOrderByWithRelationInput
   stage?: Prisma.KanbanStageOrderByWithRelationInput
+  personalData?: Prisma.ClientPersonalDataOrderByWithRelationInput
 }
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
@@ -366,13 +354,11 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   advisorId?: Prisma.IntFilter<"Client"> | number
   stageId?: Prisma.IntFilter<"Client"> | number
-  name?: Prisma.StringFilter<"Client"> | string
   relationshipType?: Prisma.EnumRelationshipTypeFilter<"Client"> | $Enums.RelationshipType
-  email?: Prisma.StringNullableFilter<"Client"> | string | null
-  phone?: Prisma.StringNullableFilter<"Client"> | string | null
   preferredContactChannel?: Prisma.StringNullableFilter<"Client"> | string | null
   leadSource?: Prisma.StringNullableFilter<"Client"> | string | null
   leadSourceDetail?: Prisma.StringNullableFilter<"Client"> | string | null
+  capturePotential?: Prisma.DecimalNullableFilter<"Client"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFilter<"Client"> | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.StringNullableFilter<"Client"> | string | null
   notes?: Prisma.StringNullableFilter<"Client"> | string | null
@@ -383,19 +369,18 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   archivedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
   advisor?: Prisma.XOR<Prisma.AdvisorScalarRelationFilter, Prisma.AdvisorWhereInput>
   stage?: Prisma.XOR<Prisma.KanbanStageScalarRelationFilter, Prisma.KanbanStageWhereInput>
+  personalData?: Prisma.XOR<Prisma.ClientPersonalDataNullableScalarRelationFilter, Prisma.ClientPersonalDataWhereInput> | null
 }, "id">
 
 export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   stageId?: Prisma.SortOrder
-  name?: Prisma.SortOrder
   relationshipType?: Prisma.SortOrder
-  email?: Prisma.SortOrderInput | Prisma.SortOrder
-  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   preferredContactChannel?: Prisma.SortOrderInput | Prisma.SortOrder
   leadSource?: Prisma.SortOrderInput | Prisma.SortOrder
   leadSourceDetail?: Prisma.SortOrderInput | Prisma.SortOrder
+  capturePotential?: Prisma.SortOrderInput | Prisma.SortOrder
   priority?: Prisma.SortOrder
   primaryGoalSummary?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -418,13 +403,11 @@ export type ClientScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Client"> | number
   advisorId?: Prisma.IntWithAggregatesFilter<"Client"> | number
   stageId?: Prisma.IntWithAggregatesFilter<"Client"> | number
-  name?: Prisma.StringWithAggregatesFilter<"Client"> | string
   relationshipType?: Prisma.EnumRelationshipTypeWithAggregatesFilter<"Client"> | $Enums.RelationshipType
-  email?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
-  phone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   preferredContactChannel?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   leadSource?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   leadSourceDetail?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  capturePotential?: Prisma.DecimalNullableWithAggregatesFilter<"Client"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityWithAggregatesFilter<"Client"> | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
@@ -436,13 +419,11 @@ export type ClientScalarWhereWithAggregatesInput = {
 }
 
 export type ClientCreateInput = {
-  name: string
   relationshipType?: $Enums.RelationshipType
-  email?: string | null
-  phone?: string | null
   preferredContactChannel?: string | null
   leadSource?: string | null
   leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: $Enums.ClientPriority
   primaryGoalSummary?: string | null
   notes?: string | null
@@ -453,19 +434,18 @@ export type ClientCreateInput = {
   archivedAt?: Date | string | null
   advisor: Prisma.AdvisorCreateNestedOneWithoutClientsInput
   stage: Prisma.KanbanStageCreateNestedOneWithoutClientsInput
+  personalData?: Prisma.ClientPersonalDataCreateNestedOneWithoutClientInput
 }
 
 export type ClientUncheckedCreateInput = {
   id?: number
   advisorId: number
   stageId: number
-  name: string
   relationshipType?: $Enums.RelationshipType
-  email?: string | null
-  phone?: string | null
   preferredContactChannel?: string | null
   leadSource?: string | null
   leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: $Enums.ClientPriority
   primaryGoalSummary?: string | null
   notes?: string | null
@@ -474,16 +454,15 @@ export type ClientUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  personalData?: Prisma.ClientPersonalDataUncheckedCreateNestedOneWithoutClientInput
 }
 
 export type ClientUpdateInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -494,19 +473,18 @@ export type ClientUpdateInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   advisor?: Prisma.AdvisorUpdateOneRequiredWithoutClientsNestedInput
   stage?: Prisma.KanbanStageUpdateOneRequiredWithoutClientsNestedInput
+  personalData?: Prisma.ClientPersonalDataUpdateOneWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   advisorId?: Prisma.IntFieldUpdateOperationsInput | number
   stageId?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -515,19 +493,18 @@ export type ClientUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  personalData?: Prisma.ClientPersonalDataUncheckedUpdateOneWithoutClientNestedInput
 }
 
 export type ClientCreateManyInput = {
   id?: number
   advisorId: number
   stageId: number
-  name: string
   relationshipType?: $Enums.RelationshipType
-  email?: string | null
-  phone?: string | null
   preferredContactChannel?: string | null
   leadSource?: string | null
   leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: $Enums.ClientPriority
   primaryGoalSummary?: string | null
   notes?: string | null
@@ -539,13 +516,11 @@ export type ClientCreateManyInput = {
 }
 
 export type ClientUpdateManyMutationInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -560,13 +535,11 @@ export type ClientUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   advisorId?: Prisma.IntFieldUpdateOperationsInput | number
   stageId?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -591,13 +564,11 @@ export type ClientCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   stageId?: Prisma.SortOrder
-  name?: Prisma.SortOrder
   relationshipType?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
   preferredContactChannel?: Prisma.SortOrder
   leadSource?: Prisma.SortOrder
   leadSourceDetail?: Prisma.SortOrder
+  capturePotential?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   primaryGoalSummary?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -612,6 +583,7 @@ export type ClientAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   stageId?: Prisma.SortOrder
+  capturePotential?: Prisma.SortOrder
   conversionProbability?: Prisma.SortOrder
 }
 
@@ -619,13 +591,11 @@ export type ClientMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   stageId?: Prisma.SortOrder
-  name?: Prisma.SortOrder
   relationshipType?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
   preferredContactChannel?: Prisma.SortOrder
   leadSource?: Prisma.SortOrder
   leadSourceDetail?: Prisma.SortOrder
+  capturePotential?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   primaryGoalSummary?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -640,13 +610,11 @@ export type ClientMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   stageId?: Prisma.SortOrder
-  name?: Prisma.SortOrder
   relationshipType?: Prisma.SortOrder
-  email?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
   preferredContactChannel?: Prisma.SortOrder
   leadSource?: Prisma.SortOrder
   leadSourceDetail?: Prisma.SortOrder
+  capturePotential?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   primaryGoalSummary?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -661,7 +629,13 @@ export type ClientSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   advisorId?: Prisma.SortOrder
   stageId?: Prisma.SortOrder
+  capturePotential?: Prisma.SortOrder
   conversionProbability?: Prisma.SortOrder
+}
+
+export type ClientScalarRelationFilter = {
+  is?: Prisma.ClientWhereInput
+  isNot?: Prisma.ClientWhereInput
 }
 
 export type ClientCreateNestedManyWithoutAdvisorInput = {
@@ -752,10 +726,6 @@ export type EnumRelationshipTypeFieldUpdateOperationsInput = {
   set?: $Enums.RelationshipType
 }
 
-export type EnumClientPriorityFieldUpdateOperationsInput = {
-  set?: $Enums.ClientPriority
-}
-
 export type NullableDecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -764,14 +734,30 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type EnumClientPriorityFieldUpdateOperationsInput = {
+  set?: $Enums.ClientPriority
+}
+
+export type ClientCreateNestedOneWithoutPersonalDataInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutPersonalDataInput, Prisma.ClientUncheckedCreateWithoutPersonalDataInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutPersonalDataInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneRequiredWithoutPersonalDataNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutPersonalDataInput, Prisma.ClientUncheckedCreateWithoutPersonalDataInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutPersonalDataInput
+  upsert?: Prisma.ClientUpsertWithoutPersonalDataInput
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutPersonalDataInput, Prisma.ClientUpdateWithoutPersonalDataInput>, Prisma.ClientUncheckedUpdateWithoutPersonalDataInput>
+}
+
 export type ClientCreateWithoutAdvisorInput = {
-  name: string
   relationshipType?: $Enums.RelationshipType
-  email?: string | null
-  phone?: string | null
   preferredContactChannel?: string | null
   leadSource?: string | null
   leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: $Enums.ClientPriority
   primaryGoalSummary?: string | null
   notes?: string | null
@@ -781,18 +767,17 @@ export type ClientCreateWithoutAdvisorInput = {
   updatedAt?: Date | string
   archivedAt?: Date | string | null
   stage: Prisma.KanbanStageCreateNestedOneWithoutClientsInput
+  personalData?: Prisma.ClientPersonalDataCreateNestedOneWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutAdvisorInput = {
   id?: number
   stageId: number
-  name: string
   relationshipType?: $Enums.RelationshipType
-  email?: string | null
-  phone?: string | null
   preferredContactChannel?: string | null
   leadSource?: string | null
   leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: $Enums.ClientPriority
   primaryGoalSummary?: string | null
   notes?: string | null
@@ -801,6 +786,7 @@ export type ClientUncheckedCreateWithoutAdvisorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  personalData?: Prisma.ClientPersonalDataUncheckedCreateNestedOneWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutAdvisorInput = {
@@ -836,13 +822,11 @@ export type ClientScalarWhereInput = {
   id?: Prisma.IntFilter<"Client"> | number
   advisorId?: Prisma.IntFilter<"Client"> | number
   stageId?: Prisma.IntFilter<"Client"> | number
-  name?: Prisma.StringFilter<"Client"> | string
   relationshipType?: Prisma.EnumRelationshipTypeFilter<"Client"> | $Enums.RelationshipType
-  email?: Prisma.StringNullableFilter<"Client"> | string | null
-  phone?: Prisma.StringNullableFilter<"Client"> | string | null
   preferredContactChannel?: Prisma.StringNullableFilter<"Client"> | string | null
   leadSource?: Prisma.StringNullableFilter<"Client"> | string | null
   leadSourceDetail?: Prisma.StringNullableFilter<"Client"> | string | null
+  capturePotential?: Prisma.DecimalNullableFilter<"Client"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFilter<"Client"> | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.StringNullableFilter<"Client"> | string | null
   notes?: Prisma.StringNullableFilter<"Client"> | string | null
@@ -854,13 +838,11 @@ export type ClientScalarWhereInput = {
 }
 
 export type ClientCreateWithoutStageInput = {
-  name: string
   relationshipType?: $Enums.RelationshipType
-  email?: string | null
-  phone?: string | null
   preferredContactChannel?: string | null
   leadSource?: string | null
   leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: $Enums.ClientPriority
   primaryGoalSummary?: string | null
   notes?: string | null
@@ -870,18 +852,17 @@ export type ClientCreateWithoutStageInput = {
   updatedAt?: Date | string
   archivedAt?: Date | string | null
   advisor: Prisma.AdvisorCreateNestedOneWithoutClientsInput
+  personalData?: Prisma.ClientPersonalDataCreateNestedOneWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutStageInput = {
   id?: number
   advisorId: number
-  name: string
   relationshipType?: $Enums.RelationshipType
-  email?: string | null
-  phone?: string | null
   preferredContactChannel?: string | null
   leadSource?: string | null
   leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: $Enums.ClientPriority
   primaryGoalSummary?: string | null
   notes?: string | null
@@ -890,6 +871,7 @@ export type ClientUncheckedCreateWithoutStageInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  personalData?: Prisma.ClientPersonalDataUncheckedCreateNestedOneWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutStageInput = {
@@ -918,16 +900,104 @@ export type ClientUpdateManyWithWhereWithoutStageInput = {
   data: Prisma.XOR<Prisma.ClientUpdateManyMutationInput, Prisma.ClientUncheckedUpdateManyWithoutStageInput>
 }
 
-export type ClientCreateManyAdvisorInput = {
-  id?: number
-  stageId: number
-  name: string
+export type ClientCreateWithoutPersonalDataInput = {
   relationshipType?: $Enums.RelationshipType
-  email?: string | null
-  phone?: string | null
   preferredContactChannel?: string | null
   leadSource?: string | null
   leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priority?: $Enums.ClientPriority
+  primaryGoalSummary?: string | null
+  notes?: string | null
+  conversionProbability?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastContactAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  archivedAt?: Date | string | null
+  advisor: Prisma.AdvisorCreateNestedOneWithoutClientsInput
+  stage: Prisma.KanbanStageCreateNestedOneWithoutClientsInput
+}
+
+export type ClientUncheckedCreateWithoutPersonalDataInput = {
+  id?: number
+  advisorId: number
+  stageId: number
+  relationshipType?: $Enums.RelationshipType
+  preferredContactChannel?: string | null
+  leadSource?: string | null
+  leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priority?: $Enums.ClientPriority
+  primaryGoalSummary?: string | null
+  notes?: string | null
+  conversionProbability?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastContactAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  archivedAt?: Date | string | null
+}
+
+export type ClientCreateOrConnectWithoutPersonalDataInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutPersonalDataInput, Prisma.ClientUncheckedCreateWithoutPersonalDataInput>
+}
+
+export type ClientUpsertWithoutPersonalDataInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutPersonalDataInput, Prisma.ClientUncheckedUpdateWithoutPersonalDataInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutPersonalDataInput, Prisma.ClientUncheckedCreateWithoutPersonalDataInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutPersonalDataInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutPersonalDataInput, Prisma.ClientUncheckedUpdateWithoutPersonalDataInput>
+}
+
+export type ClientUpdateWithoutPersonalDataInput = {
+  relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+  preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
+  primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionProbability?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastContactAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  advisor?: Prisma.AdvisorUpdateOneRequiredWithoutClientsNestedInput
+  stage?: Prisma.KanbanStageUpdateOneRequiredWithoutClientsNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutPersonalDataInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  advisorId?: Prisma.IntFieldUpdateOperationsInput | number
+  stageId?: Prisma.IntFieldUpdateOperationsInput | number
+  relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
+  preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
+  primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conversionProbability?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  lastContactAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type ClientCreateManyAdvisorInput = {
+  id?: number
+  stageId: number
+  relationshipType?: $Enums.RelationshipType
+  preferredContactChannel?: string | null
+  leadSource?: string | null
+  leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: $Enums.ClientPriority
   primaryGoalSummary?: string | null
   notes?: string | null
@@ -939,13 +1009,11 @@ export type ClientCreateManyAdvisorInput = {
 }
 
 export type ClientUpdateWithoutAdvisorInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -955,18 +1023,17 @@ export type ClientUpdateWithoutAdvisorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   stage?: Prisma.KanbanStageUpdateOneRequiredWithoutClientsNestedInput
+  personalData?: Prisma.ClientPersonalDataUpdateOneWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutAdvisorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   stageId?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -975,18 +1042,17 @@ export type ClientUncheckedUpdateWithoutAdvisorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  personalData?: Prisma.ClientPersonalDataUncheckedUpdateOneWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateManyWithoutAdvisorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   stageId?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1000,13 +1066,11 @@ export type ClientUncheckedUpdateManyWithoutAdvisorInput = {
 export type ClientCreateManyStageInput = {
   id?: number
   advisorId: number
-  name: string
   relationshipType?: $Enums.RelationshipType
-  email?: string | null
-  phone?: string | null
   preferredContactChannel?: string | null
   leadSource?: string | null
   leadSourceDetail?: string | null
+  capturePotential?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: $Enums.ClientPriority
   primaryGoalSummary?: string | null
   notes?: string | null
@@ -1018,13 +1082,11 @@ export type ClientCreateManyStageInput = {
 }
 
 export type ClientUpdateWithoutStageInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1034,18 +1096,17 @@ export type ClientUpdateWithoutStageInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   advisor?: Prisma.AdvisorUpdateOneRequiredWithoutClientsNestedInput
+  personalData?: Prisma.ClientPersonalDataUpdateOneWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutStageInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   advisorId?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1054,18 +1115,17 @@ export type ClientUncheckedUpdateWithoutStageInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  personalData?: Prisma.ClientPersonalDataUncheckedUpdateOneWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateManyWithoutStageInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   advisorId?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
   relationshipType?: Prisma.EnumRelationshipTypeFieldUpdateOperationsInput | $Enums.RelationshipType
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContactChannel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   leadSourceDetail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  capturePotential?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   priority?: Prisma.EnumClientPriorityFieldUpdateOperationsInput | $Enums.ClientPriority
   primaryGoalSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1082,13 +1142,11 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   advisorId?: boolean
   stageId?: boolean
-  name?: boolean
   relationshipType?: boolean
-  email?: boolean
-  phone?: boolean
   preferredContactChannel?: boolean
   leadSource?: boolean
   leadSourceDetail?: boolean
+  capturePotential?: boolean
   priority?: boolean
   primaryGoalSummary?: boolean
   notes?: boolean
@@ -1099,19 +1157,18 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   archivedAt?: boolean
   advisor?: boolean | Prisma.AdvisorDefaultArgs<ExtArgs>
   stage?: boolean | Prisma.KanbanStageDefaultArgs<ExtArgs>
+  personalData?: boolean | Prisma.Client$personalDataArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
 export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   advisorId?: boolean
   stageId?: boolean
-  name?: boolean
   relationshipType?: boolean
-  email?: boolean
-  phone?: boolean
   preferredContactChannel?: boolean
   leadSource?: boolean
   leadSourceDetail?: boolean
+  capturePotential?: boolean
   priority?: boolean
   primaryGoalSummary?: boolean
   notes?: boolean
@@ -1128,13 +1185,11 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   advisorId?: boolean
   stageId?: boolean
-  name?: boolean
   relationshipType?: boolean
-  email?: boolean
-  phone?: boolean
   preferredContactChannel?: boolean
   leadSource?: boolean
   leadSourceDetail?: boolean
+  capturePotential?: boolean
   priority?: boolean
   primaryGoalSummary?: boolean
   notes?: boolean
@@ -1151,13 +1206,11 @@ export type ClientSelectScalar = {
   id?: boolean
   advisorId?: boolean
   stageId?: boolean
-  name?: boolean
   relationshipType?: boolean
-  email?: boolean
-  phone?: boolean
   preferredContactChannel?: boolean
   leadSource?: boolean
   leadSourceDetail?: boolean
+  capturePotential?: boolean
   priority?: boolean
   primaryGoalSummary?: boolean
   notes?: boolean
@@ -1168,10 +1221,11 @@ export type ClientSelectScalar = {
   archivedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "advisorId" | "stageId" | "name" | "relationshipType" | "email" | "phone" | "preferredContactChannel" | "leadSource" | "leadSourceDetail" | "priority" | "primaryGoalSummary" | "notes" | "conversionProbability" | "lastContactAt" | "createdAt" | "updatedAt" | "archivedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "advisorId" | "stageId" | "relationshipType" | "preferredContactChannel" | "leadSource" | "leadSourceDetail" | "capturePotential" | "priority" | "primaryGoalSummary" | "notes" | "conversionProbability" | "lastContactAt" | "createdAt" | "updatedAt" | "archivedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   advisor?: boolean | Prisma.AdvisorDefaultArgs<ExtArgs>
   stage?: boolean | Prisma.KanbanStageDefaultArgs<ExtArgs>
+  personalData?: boolean | Prisma.Client$personalDataArgs<ExtArgs>
 }
 export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   advisor?: boolean | Prisma.AdvisorDefaultArgs<ExtArgs>
@@ -1187,18 +1241,17 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     advisor: Prisma.$AdvisorPayload<ExtArgs>
     stage: Prisma.$KanbanStagePayload<ExtArgs>
+    personalData: Prisma.$ClientPersonalDataPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     advisorId: number
     stageId: number
-    name: string
     relationshipType: $Enums.RelationshipType
-    email: string | null
-    phone: string | null
     preferredContactChannel: string | null
     leadSource: string | null
     leadSourceDetail: string | null
+    capturePotential: runtime.Decimal | null
     priority: $Enums.ClientPriority
     primaryGoalSummary: string | null
     notes: string | null
@@ -1603,6 +1656,7 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   advisor<T extends Prisma.AdvisorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdvisorDefaultArgs<ExtArgs>>): Prisma.Prisma__AdvisorClient<runtime.Types.Result.GetResult<Prisma.$AdvisorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   stage<T extends Prisma.KanbanStageDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KanbanStageDefaultArgs<ExtArgs>>): Prisma.Prisma__KanbanStageClient<runtime.Types.Result.GetResult<Prisma.$KanbanStagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  personalData<T extends Prisma.Client$personalDataArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$personalDataArgs<ExtArgs>>): Prisma.Prisma__ClientPersonalDataClient<runtime.Types.Result.GetResult<Prisma.$ClientPersonalDataPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1635,13 +1689,11 @@ export interface ClientFieldRefs {
   readonly id: Prisma.FieldRef<"Client", 'Int'>
   readonly advisorId: Prisma.FieldRef<"Client", 'Int'>
   readonly stageId: Prisma.FieldRef<"Client", 'Int'>
-  readonly name: Prisma.FieldRef<"Client", 'String'>
   readonly relationshipType: Prisma.FieldRef<"Client", 'RelationshipType'>
-  readonly email: Prisma.FieldRef<"Client", 'String'>
-  readonly phone: Prisma.FieldRef<"Client", 'String'>
   readonly preferredContactChannel: Prisma.FieldRef<"Client", 'String'>
   readonly leadSource: Prisma.FieldRef<"Client", 'String'>
   readonly leadSourceDetail: Prisma.FieldRef<"Client", 'String'>
+  readonly capturePotential: Prisma.FieldRef<"Client", 'Decimal'>
   readonly priority: Prisma.FieldRef<"Client", 'ClientPriority'>
   readonly primaryGoalSummary: Prisma.FieldRef<"Client", 'String'>
   readonly notes: Prisma.FieldRef<"Client", 'String'>
@@ -2048,6 +2100,25 @@ export type ClientDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Clients to delete.
    */
   limit?: number
+}
+
+/**
+ * Client.personalData
+ */
+export type Client$personalDataArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClientPersonalData
+   */
+  select?: Prisma.ClientPersonalDataSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClientPersonalData
+   */
+  omit?: Prisma.ClientPersonalDataOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClientPersonalDataInclude<ExtArgs> | null
+  where?: Prisma.ClientPersonalDataWhereInput
 }
 
 /**

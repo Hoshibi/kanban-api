@@ -400,7 +400,8 @@ export const ModelName = {
   Advisor: 'Advisor',
   RefreshToken: 'RefreshToken',
   KanbanStage: 'KanbanStage',
-  Client: 'Client'
+  Client: 'Client',
+  ClientPersonalData: 'ClientPersonalData'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "advisor" | "refreshToken" | "kanbanStage" | "client"
+    modelProps: "advisor" | "refreshToken" | "kanbanStage" | "client" | "clientPersonalData"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -716,6 +717,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ClientPersonalData: {
+      payload: Prisma.$ClientPersonalDataPayload<ExtArgs>
+      fields: Prisma.ClientPersonalDataFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ClientPersonalDataFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ClientPersonalDataFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload>
+        }
+        findFirst: {
+          args: Prisma.ClientPersonalDataFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ClientPersonalDataFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload>
+        }
+        findMany: {
+          args: Prisma.ClientPersonalDataFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload>[]
+        }
+        create: {
+          args: Prisma.ClientPersonalDataCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload>
+        }
+        createMany: {
+          args: Prisma.ClientPersonalDataCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ClientPersonalDataCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload>[]
+        }
+        delete: {
+          args: Prisma.ClientPersonalDataDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload>
+        }
+        update: {
+          args: Prisma.ClientPersonalDataUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload>
+        }
+        deleteMany: {
+          args: Prisma.ClientPersonalDataDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ClientPersonalDataUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ClientPersonalDataUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload>[]
+        }
+        upsert: {
+          args: Prisma.ClientPersonalDataUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ClientPersonalDataPayload>
+        }
+        aggregate: {
+          args: Prisma.ClientPersonalDataAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateClientPersonalData>
+        }
+        groupBy: {
+          args: Prisma.ClientPersonalDataGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPersonalDataGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ClientPersonalDataCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ClientPersonalDataCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -803,13 +878,11 @@ export const ClientScalarFieldEnum = {
   id: 'id',
   advisorId: 'advisorId',
   stageId: 'stageId',
-  name: 'name',
   relationshipType: 'relationshipType',
-  email: 'email',
-  phone: 'phone',
   preferredContactChannel: 'preferredContactChannel',
   leadSource: 'leadSource',
   leadSourceDetail: 'leadSourceDetail',
+  capturePotential: 'capturePotential',
   priority: 'priority',
   primaryGoalSummary: 'primaryGoalSummary',
   notes: 'notes',
@@ -821,6 +894,16 @@ export const ClientScalarFieldEnum = {
 } as const
 
 export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof ClientScalarFieldEnum]
+
+
+export const ClientPersonalDataScalarFieldEnum = {
+  clientId: 'clientId',
+  name: 'name',
+  email: 'email',
+  phone: 'phone'
+} as const
+
+export type ClientPersonalDataScalarFieldEnum = (typeof ClientPersonalDataScalarFieldEnum)[keyof typeof ClientPersonalDataScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -924,20 +1007,6 @@ export type ListEnumRelationshipTypeFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
- * Reference to a field of type 'ClientPriority'
- */
-export type EnumClientPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientPriority'>
-    
-
-
-/**
- * Reference to a field of type 'ClientPriority[]'
- */
-export type ListEnumClientPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientPriority[]'>
-    
-
-
-/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -948,6 +1017,20 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal[]'
  */
 export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ClientPriority'
+ */
+export type EnumClientPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientPriority'>
+    
+
+
+/**
+ * Reference to a field of type 'ClientPriority[]'
+ */
+export type ListEnumClientPriorityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientPriority[]'>
     
 
 
@@ -1119,6 +1202,7 @@ export type GlobalOmitConfig = {
   refreshToken?: Prisma.RefreshTokenOmit
   kanbanStage?: Prisma.KanbanStageOmit
   client?: Prisma.ClientOmit
+  clientPersonalData?: Prisma.ClientPersonalDataOmit
 }
 
 /* Types for Logging */

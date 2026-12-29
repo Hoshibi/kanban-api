@@ -1,4 +1,3 @@
-// src/modules/clients/clients.service.ts
 import { prisma } from "@/config/prisma.js";
 import type { Prisma } from "@/generated/prisma/client.js";
 import { AppError } from "@/shared/errors/AppError.js";
@@ -6,6 +5,24 @@ import type { ClientQuery, CreateClientBody, UpdateClientBody } from "./clients.
 
 function removeUndefined<T extends Record<string, unknown>>(obj: T): T {
   return Object.fromEntries(Object.entries(obj).filter(([, value]) => value !== undefined)) as T;
+}
+
+type ClientWithPersonalData = Prisma.ClientGetPayload<{
+  include: { personalData: true };
+}>;
+
+/**
+ * Achata os dados pessoais de volta no nível superior do cliente,
+ * preservando o contrato atual da API (name, email, phone no topo).
+ */
+function flattenClient(client: ClientWithPersonalData) {
+  const { personalData, ...rest } = client;
+  return {
+    ...rest,
+    name: personalData?.name ?? null,
+    email: personalData?.email ?? null,
+    phone: personalData?.phone ?? null,
+  };
 }
 
 export class ClientsService {
@@ -32,6 +49,7 @@ export class ClientsService {
     const [data, total] = await Promise.all([
       prisma.client.findMany({
         where,
+        include: { personalData: true },
         orderBy: { [sortBy]: sortOrder },
         skip: (page - 1) * limit,
         take: limit,
@@ -40,7 +58,7 @@ export class ClientsService {
     ]);
 
     return {
-      data,
+      data: data.map(flattenClient),
       pagination: {
         page,
         limit,
@@ -53,13 +71,14 @@ export class ClientsService {
   async getClient(advisorId: number, id: number) {
     const client = await prisma.client.findFirst({
       where: { id, advisorId, archivedAt: null },
+      include: { personalData: true },
     });
 
     if (!client) {
       throw AppError.notFound("Client");
     }
 
-    return client;
+    return flattenClient(client);
   }
 
   async createClient(advisorId: number, data: CreateClientBody) {
@@ -72,17 +91,43 @@ export class ClientsService {
       throw AppError.badRequest("Stage inválida");
     }
 
-    return prisma.client.create({
+    const client = (await prisma.client.create({
       data: removeUndefined({
-        ...data,
         advisorId,
-      }) as Prisma.ClientUncheckedCreateInput,
-    });
+        stageId: data.stageId,
+        relationshipType: data.relationshipType ?? "lead",
+        preferredContactChannel: data.preferredContactChannel,
+        leadSource: data.leadSource,
+        leadSourceDetail: data.leadSourceDetail,
+        capturePotential: data.capturePotential,
+        priority: data.priority ?? "Normal",
+        primaryGoalSummary: data.primaryGoalSummary,
+        notes: data.notes,
+        conversionProbability: data.conversionProbability,
+        personalData: {
+          create: {
+            name: data.name,
+            email: data.email ?? null,
+            phone: data.phone ?? null,
+          },
+        },
+      }) as unknown as Prisma.ClientCreateInput,
+      include: { personalData: true },
+    })) as ClientWithPersonalData;
+
+    return flattenClient(client);
   }
 
   async updateClient(advisorId: number, id: number, data: UpdateClientBody) {
-    // Verificar se o cliente existe e pertence ao advisor
-    await this.getClient(advisorId, id);
+    // Verificar se o cliente existe, pertence ao advisor e não está arquivado
+    const existing = await prisma.client.findFirst({
+      where: { id, advisorId, archivedAt: null },
+      include: { personalData: true },
+    });
+
+    if (!existing) {
+      throw AppError.notFound("Client");
+    }
 
     // Se stageId está sendo alterado, verificar se a nova stage existe
     if (data.stageId) {
@@ -95,10 +140,54 @@ export class ClientsService {
       }
     }
 
-    return prisma.client.update({
-      where: { id },
-      data: removeUndefined(data) as Prisma.ClientUncheckedUpdateInput,
-    });
+    const hasPersonalData =
+      data.name !== undefined || data.email !== undefined || data.phone !== undefined;
+
+    const [client] = (await prisma.$transaction([
+      prisma.client.update({
+        where: { id },
+        data: removeUndefined({
+          stageId: data.stageId,
+          relationshipType: data.relationshipType,
+          preferredContactChannel: data.preferredContactChannel,
+          leadSource: data.leadSource,
+          leadSourceDetail: data.leadSourceDetail,
+          capturePotential: data.capturePotential,
+          priority: data.priority,
+          primaryGoalSummary: data.primaryGoalSummary,
+          notes: data.notes,
+          conversionProbability: data.conversionProbability,
+          lastContactAt:
+            data.lastContactAt !== undefined
+              ? data.lastContactAt
+                ? new Date(data.lastContactAt)
+                : null
+              : undefined,
+          ...(hasPersonalData
+            ? {
+                personalData: {
+                  upsert: {
+                    where: { clientId: id },
+                    create: {
+                      name: data.name ?? existing.personalData?.name ?? "",
+                      email: data.email ?? null,
+                      phone: data.phone ?? null,
+                    },
+                    update: {
+                      name: data.name,
+                      email: data.email,
+                      phone: data.phone,
+                    },
+                  },
+                },
+              }
+            : {}),
+        }) as unknown as Prisma.ClientUpdateInput,
+        include: { personalData: true },
+      }),
+    ])) as unknown as [ClientWithPersonalData];
+
+    return flattenClient(client);
   }
 
   async archiveClient(advisorId: number, id: number) {

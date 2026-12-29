@@ -54,7 +54,8 @@ export const ModelName = {
   Advisor: 'Advisor',
   RefreshToken: 'RefreshToken',
   KanbanStage: 'KanbanStage',
-  Client: 'Client'
+  Client: 'Client',
+  ClientPersonalData: 'ClientPersonalData'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -121,13 +122,11 @@ export const ClientScalarFieldEnum = {
   id: 'id',
   advisorId: 'advisorId',
   stageId: 'stageId',
-  name: 'name',
   relationshipType: 'relationshipType',
-  email: 'email',
-  phone: 'phone',
   preferredContactChannel: 'preferredContactChannel',
   leadSource: 'leadSource',
   leadSourceDetail: 'leadSourceDetail',
+  capturePotential: 'capturePotential',
   priority: 'priority',
   primaryGoalSummary: 'primaryGoalSummary',
   notes: 'notes',
@@ -139,6 +138,16 @@ export const ClientScalarFieldEnum = {
 } as const
 
 export type ClientScalarFieldEnum = (typeof ClientScalarFieldEnum)[keyof typeof ClientScalarFieldEnum]
+
+
+export const ClientPersonalDataScalarFieldEnum = {
+  clientId: 'clientId',
+  name: 'name',
+  email: 'email',
+  phone: 'phone'
+} as const
+
+export type ClientPersonalDataScalarFieldEnum = (typeof ClientPersonalDataScalarFieldEnum)[keyof typeof ClientPersonalDataScalarFieldEnum]
 
 
 export const SortOrder = {

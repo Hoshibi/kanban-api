@@ -61,3 +61,8 @@ export type KanbanStage = Prisma.KanbanStageModel
  * 
  */
 export type Client = Prisma.ClientModel
+/**
+ * Model ClientPersonalData
+ * 
+ */
+export type ClientPersonalData = Prisma.ClientPersonalDataModel
